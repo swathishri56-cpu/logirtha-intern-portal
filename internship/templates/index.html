@@ -1,0 +1,263 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | Logirtha Technologies</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<!-- ==================== LOGIN VIEW ==================== -->
+<div id="loginView" class="view active">
+    <div class="login-page">
+        <div class="login-card">
+            <div class="brand">
+                <h1>Welcome Back!</h1>
+                <p>
+                    Continue your learning journey with Logirtha Technologies.
+                    Login to access your internship registration and details.
+                </p>
+            </div>
+
+            <div class="form-area">
+                <div class="logo">LOGIRTHA</div>
+
+                <h2>Student Login</h2>
+                <p class="subtitle">Enter your account details to continue.</p>
+
+                <form id="loginForm" novalidate>
+                    {% csrf_token %}
+                    <div class="field">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" name="email" id="loginEmail" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" name="password" id="loginPassword" required>
+                            <button type="button" class="toggle-password" data-target="loginPassword">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="remember">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember my email</label>
+                    </div>
+
+                    <button type="submit" id="loginButton">Login</button>
+                    <p class="message" id="loginMessage"></p>
+                </form>
+
+                <div class="switch-link">
+                    Don't have an account?
+                    <a href="#" id="showRegister">Register Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== REGISTER VIEW ==================== -->
+<div id="registerView" class="view">
+    <header>
+        <div class="logo">LOGIRTHA</div>
+        <a href="#" id="showLoginHeader">Student Login</a>
+    </header>
+
+    <section class="hero">
+        <h1>Launch Your Career with Logirtha Technologies</h1>
+        <p>Register for your internship and start building your future.</p>
+    </section>
+
+    <div class="container">
+        <form id="registerForm" novalidate>
+            {% csrf_token %}
+            <div class="section">
+                <h2>Personal Information</h2>
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" name="fullName" id="fullName" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address *</label>
+                        <input type="email" name="email" id="email" required>
+                        <span class="error-text" id="emailError">Enter a valid email address.</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="mobile">Mobile Number *</label>
+                        <div class="mobile-wrapper">
+                            <span class="mobile-prefix">+91</span>
+                            <input type="tel" name="mobile" id="mobile" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" required>
+                        </div>
+                        <span class="error-text" id="mobileError">Enter a valid 10-digit Indian mobile number starting with 6–9.</span>
+                    </div>
+
+                    <div class="field">
+                <label for="password">Password *</label>
+                <div class="password-wrapper">
+                    <input type="password" name="password" id="password" minlength="8" placeholder="8+ chars, A-Z, 0-9, symbol" required>
+                    <button type="button" class="toggle-password" data-target="password">Show</button>
+                </div>
+                <span class="error-text" id="passwordError">Password must be 8+ characters with at least 1 uppercase letter, 1 number, and 1 symbol.</span>
+            </div>
+
+            <div class="field">
+                <label for="confirmPassword">Confirm Password *</label>
+                <div class="password-wrapper">
+                    <input type="password" name="confirmPassword" id="confirmPassword" minlength="8" required>
+                    <button type="button" class="toggle-password" data-target="confirmPassword">Show</button>
+                </div>
+                <span class="error-text" id="confirmPasswordError">Passwords do not match.</span>
+            </div>
+
+            <div class="section">
+                <h2>Academic Information</h2>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="collegeSelect">College Name *</label>
+                        <select name="college" id="collegeSelect" required>
+                            <option value="">Select College</option>
+                            <option>E.G.S. Pillay Engineering College</option>
+                            <option>Anna University</option>
+                            <option>PSG College of Technology</option>
+                            <option>Government College of Engineering</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="text" id="collegeOther" class="custom-input" placeholder="Enter your college name">
+                    </div>
+
+                    <div class="field">
+                        <label for="departmentSelect">Department *</label>
+                        <select name="department" id="departmentSelect" required>
+                            <option value="">Select Department</option>
+                            <option>Computer Science Engineering (CSE)</option>
+                            <option>Information Technology (IT)</option>
+                            <option>Electronics and Communication Engineering (ECE)</option>
+                            <option>Electrical and Electronics Engineering (EEE)</option>
+                            <option>Mechanical Engineering</option>
+                            <option>Civil Engineering</option>
+                            <option>Artificial Intelligence and Data Science</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="text" id="departmentOther" class="custom-input" placeholder="Enter your department">
+                    </div>
+
+                    <div class="field">
+                        <label for="degreeSelect">Degree *</label>
+                        <select name="degree" id="degreeSelect" required>
+                            <option value="">Select Degree</option>
+                            <option>B.E.</option>
+                            <option>B.Tech</option>
+                            <option>B.Sc</option>
+                            <option>BCA</option>
+                            <option>M.E.</option>
+                            <option>M.Tech</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="text" id="degreeOther" class="custom-input" placeholder="Enter your degree">
+                    </div>
+
+                    <div class="field">
+                        <label for="rollNumber">Roll Number *</label>
+                        <input type="text" name="rollNumber" id="rollNumber" maxlength="15" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Numeric, up to 15 digits" required>
+                        <span class="error-text" id="rollNumberError">Enter a valid numeric roll number (up to 15 digits).</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="yearOfStudy">Year of Study *</label>
+                        <select name="yearOfStudy" id="yearOfStudy" required>
+                            <option value="">Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="semester">Current Semester *</label>
+                        <select name="semester" id="semester" required>
+                            <option value="">Select Year First</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Internship Preferences</h2>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="domain">Internship Domain *</label>
+                        <select name="domain" id="domain" required>
+                            <option value="">Select Domain</option>
+                            <option>Web Development</option>
+                            <option>Python Development</option>
+                            <option>Data Science</option>
+                            <option>Machine Learning</option>
+                            <option>UI/UX Design</option>
+                            <option>Full Stack Development</option>
+                            <option>Java Development</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="durationDays">Internship Duration *</label>
+                        <select name="durationDays" id="durationDays" required>
+                            <option value="">Select Duration</option>
+                            <option value="15">15 Days</option>
+                            <option value="30">30 Days</option>
+                            <option value="45">45 Days</option>
+                            <option value="60">60 Days</option>
+                            <option value="90">90 Days</option>
+                            <option value="Other">Other (Custom Days)</option>
+                        </select>
+                        <input type="number" id="customDuration" class="custom-input" min="15" max="90" placeholder="Enter days (15–90)">
+                        <span class="error-text" id="durationError">Custom duration must be between 15 and 90 days.</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="mode">Internship Mode *</label>
+                        <select name="mode" id="mode" required>
+                            <option value="">Select Mode</option>
+                            <option>Online</option>
+                            <option>Offline</option>
+                            <option>Hybrid</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="startingDate">Starting Date</label>
+                        <input type="date" name="startingDate" id="startingDate">
+                    </div>
+
+                    <div class="field">
+                        <label for="endingDate">Ending Date (Inclusive)</label>
+                        <input type="date" name="endingDate" id="endingDate" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" id="registerButton">Create Account & Register</button>
+            <p class="message" id="registerMessage"></p>
+        </form>
+
+        <div class="switch-link">
+            Already registered? <a href="#" id="showLoginFooter">Login here</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 Logirtha Technologies. All Rights Reserved.
+    </footer>
+</div>
+
+<script src="{% static 'script.js' %}"></script>
+</body>
+</html>

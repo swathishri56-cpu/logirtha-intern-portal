@@ -1,0 +1,337 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    background: #f3f7fc;
+    color: #172b4d;
+}
+
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1264c5;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid #d5dfeb;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    width: 100%;
+    background: white;
+}
+
+input:focus, select:focus {
+    border-color: #1685df;
+}
+
+input[readonly] {
+    background: #f8fafc;
+    color: #475569;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #1264c5;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #084b9c;
+}
+
+button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.switch-link {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 14px;
+    color: #718096;
+}
+
+.switch-link a {
+    color: #1264c5;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.switch-link a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Student Login View ===== */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 850px;
+    width: 100%;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px #163b6420;
+}
+
+.login-card .brand {
+    background: linear-gradient(140deg, #0756ad, #1685df);
+    color: white;
+    padding: 65px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-card .brand h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.login-card .brand p {
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.login-card .form-area {
+    padding: 55px 40px;
+}
+
+.login-card .logo {
+    margin-bottom: 35px;
+}
+
+.login-card h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #172b4d;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.login-card .subtitle {
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.login-card .field {
+    margin-bottom: 20px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 23px;
+}
+
+.remember input {
+    width: auto;
+}
+
+/* ===== Student Register View ===== */
+header {
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px #0000000d;
+}
+
+header a {
+    text-decoration: none;
+    color: #1264c5;
+    font-weight: 600;
+}
+
+.hero {
+    background: linear-gradient(120deg, #0756ad, #1685df);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px #163b6412;
+}
+
+.container h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #1264c5;
+    margin-bottom: 22px;
+    font-size: 21px;
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.mobile-wrapper {
+    display: flex;
+    align-items: stretch;
+}
+
+.mobile-prefix {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    background: #f1f5f9;
+    border: 1px solid #d5dfeb;
+    border-right: none;
+    border-radius: 7px 0 0 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.mobile-wrapper input {
+    border-radius: 0 7px 7px 0;
+}
+
+.custom-input {
+    margin-top: 6px;
+    display: none;
+}
+
+.error-text {
+    color: #dc2626;
+    font-size: 12px;
+    display: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #718096;
+    font-size: 13px;
+}
+
+@media(max-width: 650px) {
+    .login-card {
+        grid-template-columns: 1fr;
+    }
+
+    .login-card .brand,
+    .login-card .form-area {
+        padding: 35px 25px;
+    }
+}
+
+@media(max-width: 600px) {
+    .container {
+        margin: 20px 12px;
+        padding: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+}
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 8px;
+    width: auto;
+    padding: 5px 10px;
+    background: transparent;
+    color: #1264c5;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    background: #eef4fc;
+}
